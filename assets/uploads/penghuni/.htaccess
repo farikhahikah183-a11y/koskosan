@@ -1,0 +1,20 @@
+# ===== KEAMANAN FOLDER UPLOAD =====
+# File ini mencegah eksekusi file PHP di folder upload.
+# Kenapa: jika ada file .php yang lolos masuk, file itu tidak bisa dijalankan.
+Options -Indexes
+
+# Menonaktifkan handler PHP untuk folder ini.
+RemoveHandler .php .phtml .phar
+RemoveType .php .phtml .phar
+
+<FilesMatch "\.(php|php3|php4|php5|php7|phtml|phar|pl|py|cgi|sh)$">
+    # Untuk Apache 2.4 (umum di cPanel/InfinityFree).
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    # Untuk Apache 2.2 (kompatibilitas mundur).
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

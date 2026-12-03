@@ -1,0 +1,76 @@
+ERD APLIKASI MANAJEMEN KOS
+==========================
+
+admin
+  - id (PK)
+  - nama
+  - username (UNIQUE)
+  - password (hash)
+  - created_at
+  - updated_at
+
+kamar
+  - id (PK)
+  - nomor_kamar (UNIQUE)
+  - tipe
+  - fasilitas
+  - harga_per_bulan
+  - status (kosong | terisi | perbaikan)
+  - created_at
+  - updated_at
+
+penghuni
+  - id (PK)
+  - kamar_id (FK -> kamar.id)
+  - nama
+  - nik (UNIQUE)
+  - no_hp
+  - alamat_asal
+  - foto
+  - tanggal_masuk
+  - tanggal_keluar (NULL jika masih tinggal)
+  - created_at
+  - updated_at
+
+pembayaran
+  - id (PK)
+  - penghuni_id (FK -> penghuni.id)
+  - periode_bulan (UNIQUE per penghuni)
+  - nominal
+  - tanggal_bayar (NULL jika belum bayar)
+  - status (lunas | belum | telat)
+  - bukti_bayar
+  - keterangan
+  - created_at
+  - updated_at
+
+
+RELASI
+------
+
+kamar (1) ----< (N) penghuni
+  Satu kamar dapat memiliki banyak data penghuni (termasuk riwayat penghuni lama).
+  Foreign key: penghuni.kamar_id -> kamar.id
+  Aturan hapus: RESTRICT. Kamar tidak bisa dihapus jika masih punya data penghuni.
+
+penghuni (1) ----< (N) pembayaran
+  Satu penghuni dapat memiliki banyak pembayaran bulanan.
+  Foreign key: pembayaran.penghuni_id -> penghuni.id
+  Aturan hapus: RESTRICT. Penghuni tidak bisa dihapus jika masih punya riwayat pembayaran.
+
+admin
+  Berdiri sendiri. Tidak memiliki relasi ke tabel lain.
+  Dipakai hanya untuk login ke area admin.
+
+
+CATATAN DESAIN
+--------------
+
+1. Semua tabel memakai InnoDB agar foreign key berjalan.
+2. Semua tabel memakai utf8mb4 agar teks Indonesia dan emoji tersimpan benar.
+3. nominal dan harga_per_bulan memakai INT UNSIGNED karena rupiah tidak butuh desimal.
+4. nik memakai VARCHAR(16) agar angka 0 di awal tidak hilang.
+5. periode_bulan memakai DATE berisi hari pertama bulan, contoh 2026-04-01.
+6. UNIQUE (penghuni_id, periode_bulan) mencegah tagihan ganda di bulan yang sama.
+7. Foto dan bukti bayar menyimpan nama file saja; file fisik ada di assets/uploads/.
+8. Status kamar "terisi" perlu disinkronkan saat penghuni ditambah, diedit, atau dihapus.
