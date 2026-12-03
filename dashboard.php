@@ -4,7 +4,7 @@
  * Fungsi       : Halaman dashboard berisi statistik dan daftar penghuni belum bayar.
  * Terhubung ke : config/database.php, includes/auth.php, includes/functions.php.
  * ============================================================ */
-require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 
 /* Proteksi halaman admin. */
 requireLogin();
