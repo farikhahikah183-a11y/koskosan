@@ -18,7 +18,7 @@
 <!-- Navbar admin: berisi brand, menu navigasi, dan aksi login/logout. -->
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-        <a class="navbar-brand" href="index.php">Manajemen Kos</a>
+        <a class="navbar-brand" href="<?= isset($_SESSION['admin_id']) ? 'dashboard.php' : 'landing.php' ?>">Manajemen Kos</a>
         <!-- Tombol toggle untuk menu di HP. -->
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbar" aria-controls="adminNavbar" aria-expanded="false" aria-label="Buka menu navigasi">
             <span class="navbar-toggler-icon"></span>

@@ -58,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 /* Hapus token CSRF setelah token dipakai. */
                 unset($_SESSION['csrf_token']);
                 /* Redirect ke halaman utama admin. */
-                redirect('index.php');
+                redirect('dashboard.php');
             } else {
                 /* Username atau password salah. */
                 $error = 'Username atau password salah.';
