@@ -23,10 +23,12 @@ function getPDO(): PDO {
     }
 
     /* Konfigurasi database: host, nama database, user, dan password. */
-    $host = 'localhost';
-    $dbname = 'manajemen_kos';
-    $user = 'root';
-    $pass = '';
+    /* PERHATIAN HOSTING: Data berikut adalah kredensial database Ezyro
+       yang harus dipakai saat aplikasi di-deploy ke hosting aktif. */
+    $host = 'sql213.ezyro.com';
+    $dbname = 'ezyro_43599383_horas';
+    $user = 'ezyro_43599383';
+    $pass = '1b78c3ab82';
 
     /* DSN PDO: driver mysql, host, nama database, charset utf8mb4. */
     $dsn = "mysql:host=$host;dbname=$dbname;charset=utf8mb4";
